@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Evaluación Geométrica: Planos en el Espacio Tridimensional</title>
+  <meta name="description" content="Evaluación Geométrica: Planos en el Espacio Tridimensional" />
+  <meta name="generator" content="bookdown 0.46 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Evaluación Geométrica: Planos en el Espacio Tridimensional" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Evaluación Geométrica: Planos en el Espacio Tridimensional" />
+  
+  
+  
+
+<meta name="author" content="Evaluación Geométrica Interactiva" />
+
+
+<meta name="date" content="2026-06-01" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+
+<link rel="next" href="parcial-de-vectores-interpretación-gráfica.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<style>
+/* Panel de Control */
+.quiz-controls-panel { margin: 40px 0 20px 0; padding: 20px; background: #f6f8fa; border-radius: 10px; border: 1px solid #d0d7de; text-align: center; }
+.quiz-controls-panel h3 { margin-top: 0; color: #1f2328; }
+.quiz-btn { margin: 8px 6px; padding: 8px 18px; border: none; border-radius: 6px; color: white; cursor: pointer; font-weight: 600; font-size: 0.95em; }
+.quiz-btn-progress { background: #2ea44f; }
+.quiz-btn-reset { background: #f0883e; }
+.quiz-btn-exit { background: #cf222e; }
+.quiz-progress-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9em; }
+.quiz-progress-table th, .quiz-progress-table td { border: 1px solid #d0d7de; padding: 6px; text-align: center; }
+.quiz-progress-table th { background: #eaeef2; }
+.quiz-progress-bar { width: 100%; height: 20px; background: #e1e4e8; border-radius: 10px; margin-top: 10px; overflow: hidden; }
+.quiz-progress-bar-inner { height: 100%; background: #2ea44f; width: 0%; transition: width 0.3s; }
+.exit-banner { margin: 20px 0; padding: 20px; background: #dafbe1; border: 1px solid #b4eeca; border-radius: 10px; text-align: center; color: #1a7f37; font-weight: bold; font-size: 1.1em; display: none; }
+
+/* Quizzes */
+.quiz-container { border: 1px solid #d0d7de; border-radius: 8px; padding: 16px 20px; margin: 20px 0; background: #f6f8fa; }
+.quiz-question { font-weight: 600; margin-bottom: 14px; color: #1f2328; font-size: 1.05em; }
+.quiz-options label { display: block; margin: 8px 0; padding: 8px 12px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; transition: background 0.2s; }
+.quiz-options label:hover { background: #eaeef2; border-color: #d0d7de; }
+.quiz-options input { margin-right: 10px; }
+.quiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 6px; font-weight: 500; display: none; }
+.quiz-feedback.correct { background: #dafbe1; color: #1a7f37; border: 1px solid #b4eeca; }
+.quiz-feedback.incorrect { background: #ffebe9; color: #cf222e; border: 1px solid #ffc5c2; }
+.quiz-btn-verify { margin-top: 14px; padding: 8px 18px; border: none; border-radius: 6px; background: #0969da; color: white; cursor: pointer; font-weight: 600; }
+.quiz-btn-verify:disabled { background: #8c959f; cursor: not-allowed; }
+</style>
+
+<script>
+// ===================== MOTOR DE QUIZZES =====================
+
+function shuffleArray(array) {
+  for (var i = array.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temp = array[i];
+    array[i] = array[j];
+    array[j] = temp;
+  }
+  return array;
+}
+
+function getPageKey() {
+  return 'quiz_' + window.location.pathname.replace(/[^a-zA-Z0-9]/g, '_');
+}
+
+function saveQuizState(qid, state) {
+  var key = getPageKey();
+  var data = JSON.parse(localStorage.getItem(key) || '{}');
+  data[qid] = state;
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function loadQuizState(qid) {
+  var key = getPageKey();
+  var data = JSON.parse(localStorage.getItem(key) || '{}');
+  return data[qid] || null;
+}
+
+function typesetMath(element) {
+  if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+    MathJax.typesetPromise([element]).catch(function(err) { console.error(err); });
+  } else if (typeof MathJax !== 'undefined' && MathJax.Hub) {
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, element]);
+  }
+}
+
+function renderAllQuizzes() {
+  if (!window.quizRegistry) return;
+  window.quizRegistry.forEach(function(data) {
+    renderQuiz(data);
+  });
+}
+
+function renderQuiz(data) {
+  var placeholder = document.querySelector('.quiz-placeholder[data-qid="' + data.qid + '"]');
+  if (!placeholder) return;
+
+  var container = document.createElement('div');
+  container.className = 'quiz-container';
+  container.id = data.qid;
+
+  var questionDiv = document.createElement('div');
+  questionDiv.className = 'quiz-question';
+  questionDiv.innerHTML = data.text;
+  container.appendChild(questionDiv);
+
+  var optionsDiv = document.createElement('div');
+  optionsDiv.className = 'quiz-options';
+
+  var answers = data.answers.slice();
+  if (data.randomOrder) {
+    answers = shuffleArray(answers);
+  }
+
+  answers.forEach(function(ans, idx) {
+    var label = document.createElement('label');
+    var input = document.createElement('input');
+    input.type = data.inputType;
+    input.name = data.qid + '_opt';
+    input.value = ans.originalIndex;
+    input.dataset.msg = ans.message || '';
+    input.dataset.correct = ans.correct;
+    label.appendChild(input);
+    var span = document.createElement('span');
+    span.innerHTML = ' ' + ans.text;
+    label.appendChild(span);
+    optionsDiv.appendChild(label);
+  });
+
+  container.appendChild(optionsDiv);
+
+  var feedbackDiv = document.createElement('div');
+  feedbackDiv.className = 'quiz-feedback';
+  feedbackDiv.id = data.qid + '_feedback';
+  container.appendChild(feedbackDiv);
+
+  var btn = document.createElement('button');
+  btn.className = 'quiz-btn-verify';
+  btn.textContent = data.submitButton || 'Verificar Respuesta';
+  btn.onclick = function() { checkQuiz(data); };
+  container.appendChild(btn);
+
+  placeholder.parentNode.replaceChild(container, placeholder);
+  typesetMath(container);
+
+  // Restaurar estado si existe
+  var saved = loadQuizState(data.qid);
+  if (saved && saved.answered) {
+    var inputs = container.querySelectorAll('input');
+    if (saved.selected && Array.isArray(saved.selected)) {
+      saved.selected.forEach(function(v) {
+        inputs.forEach(function(inp) {
+          if (parseInt(inp.value) === v) inp.checked = true;
+        });
+      });
+    }
+    if (saved.correct !== undefined) {
+      showFeedback(data.qid, saved.correct, saved.msg, data);
+      btn.disabled = true;
+      if (!data.allowRetry) {
+        inputs.forEach(function(inp) { inp.disabled = true; });
+      }
+    }
+  }
+}
+
+function checkQuiz(data) {
+  var container = document.getElementById(data.qid);
+  var inputs = container.querySelectorAll('input');
+  var selected = [];
+  var allCorrect = true;
+  var anySelected = false;
+  var msg = '';
+
+  inputs.forEach(function(inp) {
+    if (inp.checked) {
+      anySelected = true;
+      selected.push(parseInt(inp.value));
+      if (inp.dataset.correct !== 'true') {
+        allCorrect = false;
+      }
+      if (!allCorrect && inp.dataset.msg) {
+        msg = inp.dataset.msg;
+      }
+    } else if (inp.dataset.correct === 'true') {
+      allCorrect = false;
+    }
+  });
+
+  if (!anySelected) {
+    alert('Por favor selecciona al menos una respuesta.');
+    return;
+  }
+
+  var feedback = document.getElementById(data.qid + '_feedback');
+  var btn = container.querySelector('.quiz-btn-verify');
+
+  if (allCorrect) {
+    showFeedback(data.qid, true, data.correctMsg, data);
+    saveQuizState(data.qid, { answered: true, correct: true, selected: selected, msg: data.correctMsg });
+    btn.disabled = true;
+    if (!data.allowRetry) {
+      inputs.forEach(function(inp) { inp.disabled = true; });
+    }
+  } else {
+    showFeedback(data.qid, false, data.incorrectMsg, data);
+    saveQuizState(data.qid, { answered: true, correct: false, selected: selected, msg: data.incorrectMsg });
+    if (!data.allowRetry) {
+      btn.disabled = true;
+      inputs.forEach(function(inp) { inp.disabled = true; });
+    }
+  }
+
+  updateProgressPanel();
+}
+
+function showFeedback(qid, isCorrect, msg, data) {
+  var feedback = document.getElementById(qid + '_feedback');
+  if (!feedback) return;
+  feedback.style.display = 'block';
+  feedback.className = 'quiz-feedback ' + (isCorrect ? 'correct' : 'incorrect');
+  feedback.innerHTML = (isCorrect ? '✅ ' : '❌ ') + (msg || (isCorrect ? '¡Correcto!' : 'Incorrecto.'));
+}
+
+// ===================== PANEL DE CONTROL =====================
+
+function insertControlButtons() {
+  var inner = document.querySelector('.page-inner');
+  if (!inner) inner = document.body;
+
+  var panel = document.createElement('div');
+  panel.className = 'quiz-controls-panel';
+  panel.id = 'quiz-control-panel';
+  panel.innerHTML = '<h3>📊 Panel de Control del Cuestionario</h3>' +
+    '<button class="quiz-btn quiz-btn-progress" onclick="showQuizProgress()">Ver Progreso</button>' +
+    '<button class="quiz-btn quiz-btn-reset" onclick="resetQuizChapter()">Reiniciar Cuestionario</button>' +
+    '<button class="quiz-btn quiz-btn-exit" onclick="exitQuizChapter()">Salir del Cuestionario</button>' +
+    '<div id="quiz-progress-display" style="margin-top:15px; text-align:left;"></div>';
+
+  inner.appendChild(panel);
+  showExitBanner();
+  updateProgressPanel();
+}
+
+function showQuizProgress() {
+  var display = document.getElementById('quiz-progress-display');
+  if (!display) return;
+
+  var quizzes = document.querySelectorAll('.quiz-container');
+  if (quizzes.length === 0) {
+    display.innerHTML = '<p>No hay cuestionarios en esta página.</p>';
+    return;
+  }
+
+  var key = getPageKey();
+  var data = JSON.parse(localStorage.getItem(key) || '{}');
+  var total = quizzes.length;
+  var correct = 0;
+  var answered = 0;
+
+  var table = '<table class="quiz-progress-table"><tr><th>#</th><th>Estado</th></tr>';
+  quizzes.forEach(function(q, idx) {
+    var qid = q.id;
+    var st = data[qid];
+    var status = '⬜ Sin responder';
+    if (st && st.answered) {
+      answered++;
+      if (st.correct) {
+        correct++;
+        status = '✅ Correcto';
+      } else {
+        status = '❌ Incorrecto';
+      }
+    }
+    table += '<tr><td>' + (idx + 1) + '</td><td>' + status + '</td></tr>';
+  });
+  table += '</table>';
+
+  var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  var bar = '<div class="quiz-progress-bar"><div class="quiz-progress-bar-inner" style="width:' + pct + '%;"></div></div>';
+
+  display.innerHTML = '<p><strong>Progreso:</strong> ' + correct + ' / ' + total + ' correctas (' + pct + '%)</p>' + bar + table;
+}
+
+function resetQuizChapter() {
+  if (!confirm('¿Estás seguro de que deseas reiniciar el cuestionario? Se borrarán todas las respuestas de esta página.')) return;
+  var key = getPageKey();
+  localStorage.removeItem(key);
+  window.location.reload();
+}
+
+function exitQuizChapter() {
+  if (!confirm('¿Deseas salir del cuestionario? Tu progreso se conservará.')) return;
+  var url = new URL(window.location.href);
+  url.searchParams.set('status', 'exit');
+  window.location.href = url.toString();
+}
+
+function showExitBanner() {
+  var url = new URL(window.location.href);
+  if (url.searchParams.get('status') === 'exit') {
+    var banner = document.createElement('div');
+    banner.className = 'exit-banner';
+    banner.textContent = '🏁 Has salido del cuestionario. Tu progreso ha sido guardado localmente.';
+    var inner = document.querySelector('.page-inner');
+    if (inner) inner.insertBefore(banner, inner.firstChild);
+    else document.body.insertBefore(banner, document.body.firstChild);
+    banner.style.display = 'block';
+  }
+}
+
+function updateProgressPanel() {
+  // Actualizar automáticamente si el panel está visible
+  var display = document.getElementById('quiz-progress-display');
+  if (display && display.innerHTML.trim() !== '') {
+    showQuizProgress();
+  }
+}
+
+// ===================== INICIALIZACIÓN =====================
+
+document.addEventListener('DOMContentLoaded', function() {
+  renderAllQuizzes();
+  insertControlButtons();
+});
+
+// ===================== PLOTLY RE-RENDER ON NAVIGATION =====================
+// Uses MutationObserver to detect when new plotly widgets are inserted into
+// the DOM (gitbook AJAX navigation) and triggers HTMLWidgets.staticRender().
+(function() {
+  var renderTimer = null;
+
+  function scheduleRender() {
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(function() {
+      renderTimer = null;
+      if (window.HTMLWidgets && typeof window.HTMLWidgets.staticRender === 'function') {
+        window.HTMLWidgets.staticRender();
+      }
+      renderAllQuizzes();
+      insertControlButtons();
+    }, 80);
+  }
+
+  // MutationObserver fires after DOM changes — guaranteed to see new content
+  var observer = new MutationObserver(function(mutations) {
+    var hasNewWidget = false;
+    for (var i = 0; i < mutations.length; i++) {
+      var added = mutations[i].addedNodes;
+      for (var j = 0; j < added.length; j++) {
+        var node = added[j];
+        if (node.nodeType !== 1) continue;
+        if ((node.className && node.className.indexOf('plotly') !== -1) ||
+            (node.querySelector && node.querySelector('.plotly'))) {
+          hasNewWidget = true;
+          break;
+        }
+      }
+      if (hasNewWidget) break;
+    }
+    if (hasNewWidget) scheduleRender();
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+
+  // Also hook gitbook events as backup
+  var attempts = 0;
+  var interval = setInterval(function() {
+    attempts++;
+    if (window.gitbook && window.gitbook.events) {
+      window.gitbook.events.bind('page.change', function() {
+        setTimeout(scheduleRender, 100);
+      });
+      clearInterval(interval);
+    }
+    if (attempts > 100) clearInterval(interval);
+  }, 100);
+})();
+</script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">📘 Cuestionarios de Cálculo Vectorial</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Prefacio</a></li>
+<li class="chapter" data-level="1" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html"><i class="fa fa-check"></i><b>1</b> Parcial de Vectores: Interpretación Gráfica</a>
+<ul>
+<li class="chapter" data-level="1.0.1" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#instrucciones-de-la-evaluación"><i class="fa fa-check"></i><b>1.0.1</b> 📝 Instrucciones de la Evaluación</a></li>
+<li class="chapter" data-level="1.1" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#bloque-1-operaciones-y-conceptos-de-vectores-en-2d"><i class="fa fa-check"></i><b>1.1</b> Bloque 1: Operaciones y Conceptos de Vectores en 2D</a></li>
+<li class="chapter" data-level="1.2" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-1-suma-vectorial-gráfica-en-2d"><i class="fa fa-check"></i><b>1.2</b> Ejercicio 1: Suma Vectorial Gráfica en 2D</a></li>
+<li class="chapter" data-level="1.3" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-2-resta-vectorial-gráfica-en-2d"><i class="fa fa-check"></i><b>1.3</b> Ejercicio 2: Resta Vectorial Gráfica en 2D</a></li>
+<li class="chapter" data-level="1.4" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-3-multiplicación-escalar-gráfica-en-2d"><i class="fa fa-check"></i><b>1.4</b> Ejercicio 3: Multiplicación Escalar Gráfica en 2D</a></li>
+<li class="chapter" data-level="1.5" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-4-vector-unitario-gráfico-en-2d"><i class="fa fa-check"></i><b>1.5</b> Ejercicio 4: Vector Unitario Gráfico en 2D</a></li>
+<li class="chapter" data-level="1.6" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-5-ángulo-entre-dos-vectores-en-2d"><i class="fa fa-check"></i><b>1.6</b> Ejercicio 5: Ángulo entre Dos Vectores en 2D</a></li>
+<li class="chapter" data-level="1.7" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-6-resultante-de-tres-fuerzas-coplanares"><i class="fa fa-check"></i><b>1.7</b> Ejercicio 6: Resultante de Tres Fuerzas Coplanares</a></li>
+<li class="chapter" data-level="1.8" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-7-descomposición-en-base-i-y-j-en-2d"><i class="fa fa-check"></i><b>1.8</b> Ejercicio 7: Descomposición en base i y j en 2D</a></li>
+<li class="chapter" data-level="1.9" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-8-proyección-ortogonal-gráfica-en-2d"><i class="fa fa-check"></i><b>1.9</b> Ejercicio 8: Proyección Ortogonal Gráfica en 2D</a></li>
+<li class="chapter" data-level="1.10" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-9-componente-ortogonal-gráfica-en-2d"><i class="fa fa-check"></i><b>1.10</b> Ejercicio 9: Componente Ortogonal Gráfica en 2D</a></li>
+<li class="chapter" data-level="1.11" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-10-área-de-un-paralelogramo-en-2d"><i class="fa fa-check"></i><b>1.11</b> Ejercicio 10: Área de un Paralelogramo en 2D</a></li>
+<li class="chapter" data-level="1.12" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#bloque-2-coordenadas-y-operaciones-de-vectores-en-3d"><i class="fa fa-check"></i><b>1.12</b> Bloque 2: Coordenadas y Operaciones de Vectores en 3D</a></li>
+<li class="chapter" data-level="1.13" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-11-coordenadas-en-un-paralelepípedo-3d"><i class="fa fa-check"></i><b>1.13</b> Ejercicio 11: Coordenadas en un Paralelepípedo 3D</a></li>
+<li class="chapter" data-level="1.14" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-12-componentes-de-un-vector-en-3d"><i class="fa fa-check"></i><b>1.14</b> Ejercicio 12: Componentes de un Vector en 3D</a></li>
+<li class="chapter" data-level="1.15" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-13-magnitud-de-un-vector-en-3d"><i class="fa fa-check"></i><b>1.15</b> Ejercicio 13: Magnitud de un Vector en 3D</a></li>
+<li class="chapter" data-level="1.16" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-14-vectores-paralelos-en-3d"><i class="fa fa-check"></i><b>1.16</b> Ejercicio 14: Vectores Paralelos en 3D</a></li>
+<li class="chapter" data-level="1.17" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-15-ortogonalidad-en-3d"><i class="fa fa-check"></i><b>1.17</b> Ejercicio 15: Ortogonalidad en 3D</a></li>
+<li class="chapter" data-level="1.18" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-16-producto-vectorial-y-mano-derecha-en-3d"><i class="fa fa-check"></i><b>1.18</b> Ejercicio 16: Producto Vectorial y Mano Derecha en 3D</a></li>
+<li class="chapter" data-level="1.19" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-17-cosenos-directores-de-un-vector-en-3d"><i class="fa fa-check"></i><b>1.19</b> Ejercicio 17: Cosenos Directores de un Vector en 3D</a></li>
+<li class="chapter" data-level="1.20" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-18-área-de-un-triángulo-en-3d"><i class="fa fa-check"></i><b>1.20</b> Ejercicio 18: Área de un Triángulo en 3D</a></li>
+<li class="chapter" data-level="1.21" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#bloque-3-rectas-y-planos-en-el-espacio-tridimensional"><i class="fa fa-check"></i><b>1.21</b> Bloque 3: Rectas y Planos en el Espacio Tridimensional</a></li>
+<li class="chapter" data-level="1.22" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-19-identificación-de-una-recta-3d-dada-su-gráfica"><i class="fa fa-check"></i><b>1.22</b> Ejercicio 19: Identificación de una Recta 3D dada su Gráfica</a></li>
+<li class="chapter" data-level="1.23" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-20-cruces-de-recta-3d-con-planos-coordenados"><i class="fa fa-check"></i><b>1.23</b> Ejercicio 20: Cruces de Recta 3D con Planos Coordenados</a></li>
+<li class="chapter" data-level="1.24" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-21-rectas-alabeadas-en-3d"><i class="fa fa-check"></i><b>1.24</b> Ejercicio 21: Rectas Alabeadas en 3D</a></li>
+<li class="chapter" data-level="1.25" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-22-distancia-de-un-punto-a-una-recta-en-3d"><i class="fa fa-check"></i><b>1.25</b> Ejercicio 22: Distancia de un Punto a una Recta en 3D</a></li>
+<li class="chapter" data-level="1.26" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-23-identificación-gráfica-de-un-plano-en-3d"><i class="fa fa-check"></i><b>1.26</b> Ejercicio 23: Identificación Gráfica de un Plano en 3D</a></li>
+<li class="chapter" data-level="1.27" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-24-interceptos-coordenados-de-un-plano-en-3d"><i class="fa fa-check"></i><b>1.27</b> Ejercicio 24: Interceptos Coordenados de un Plano en 3D</a></li>
+<li class="chapter" data-level="1.28" data-path="parcial-de-vectores-interpretación-gráfica.html"><a href="parcial-de-vectores-interpretación-gráfica.html#ejercicio-25-intersección-de-una-recta-y-un-plano-en-3d"><i class="fa fa-check"></i><b>1.28</b> Ejercicio 25: Intersección de una Recta y un Plano en 3D</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html"><i class="fa fa-check"></i><b>2</b> Parcial de Rectas en 3D: Interpretación Geométrica</a>
+<ul>
+<li class="chapter" data-level="2.0.1" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#instrucciones-de-la-evaluación-1"><i class="fa fa-check"></i><b>2.0.1</b> 📝 Instrucciones de la Evaluación</a></li>
+<li class="chapter" data-level="2.1" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#bloque-1-identificación-y-parámetros-básicos-de-rectas"><i class="fa fa-check"></i><b>2.1</b> Bloque 1: Identificación y Parámetros Básicos de Rectas</a></li>
+<li class="chapter" data-level="2.2" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-1-recta-que-pasa-por-el-origen"><i class="fa fa-check"></i><b>2.2</b> Ejercicio 1: Recta que pasa por el origen</a></li>
+<li class="chapter" data-level="2.3" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-2-recta-paralela-al-eje-x"><i class="fa fa-check"></i><b>2.3</b> Ejercicio 2: Recta paralela al eje x</a></li>
+<li class="chapter" data-level="2.4" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-3-recta-paralela-al-eje-y"><i class="fa fa-check"></i><b>2.4</b> Ejercicio 3: Recta paralela al eje y</a></li>
+<li class="chapter" data-level="2.5" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-4-recta-paralela-al-eje-z"><i class="fa fa-check"></i><b>2.5</b> Ejercicio 4: Recta paralela al eje z</a></li>
+<li class="chapter" data-level="2.6" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-5-puntos-coordenados-a-lo-largo-de-una-recta-oblicua"><i class="fa fa-check"></i><b>2.6</b> Ejercicio 5: Puntos coordenados a lo largo de una recta oblicua</a></li>
+<li class="chapter" data-level="2.7" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-6-ecuaciones-simétricas-de-una-recta-oblicua-estándar"><i class="fa fa-check"></i><b>2.7</b> Ejercicio 6: Ecuaciones simétricas de una recta oblicua estándar</a></li>
+<li class="chapter" data-level="2.8" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#bloque-2-cruces-e-intersecciones-con-planos-coordenados"><i class="fa fa-check"></i><b>2.8</b> Bloque 2: Cruces e Intersecciones con Planos Coordenados</a></li>
+<li class="chapter" data-level="2.9" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-7-intersección-con-el-plano-xy-suelo-z-0"><i class="fa fa-check"></i><b>2.9</b> Ejercicio 7: Intersección con el plano xy (suelo z = 0)</a></li>
+<li class="chapter" data-level="2.10" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-8-intersección-con-el-plano-yz-x-0"><i class="fa fa-check"></i><b>2.10</b> Ejercicio 8: Intersección con el plano yz (x = 0)</a></li>
+<li class="chapter" data-level="2.11" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-9-intersección-con-el-plano-xz-y-0"><i class="fa fa-check"></i><b>2.11</b> Ejercicio 9: Intersección con el plano xz (y = 0)</a></li>
+<li class="chapter" data-level="2.12" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-10-recta-que-cruza-el-eje-vertical-z"><i class="fa fa-check"></i><b>2.12</b> Ejercicio 10: Recta que cruza el eje vertical z</a></li>
+<li class="chapter" data-level="2.13" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-11-recta-oblicua-y-sus-tres-intersecciones-con-planos"><i class="fa fa-check"></i><b>2.13</b> Ejercicio 11: Recta oblicua y sus tres intersecciones con planos</a></li>
+<li class="chapter" data-level="2.14" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-12-trayectoria-de-una-recta-que-nunca-cruza-un-eje"><i class="fa fa-check"></i><b>2.14</b> Ejercicio 12: Trayectoria de una recta que nunca cruza un eje</a></li>
+<li class="chapter" data-level="2.15" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#bloque-3-relaciones-espaciales-entre-rectas"><i class="fa fa-check"></i><b>2.15</b> Bloque 3: Relaciones Espaciales entre Rectas</a></li>
+<li class="chapter" data-level="2.16" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-13-rectas-paralelas-en-el-espacio"><i class="fa fa-check"></i><b>2.16</b> Ejercicio 13: Rectas paralelas en el espacio</a></li>
+<li class="chapter" data-level="2.17" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-14-rectas-secantes-en-el-espacio"><i class="fa fa-check"></i><b>2.17</b> Ejercicio 14: Rectas secantes en el espacio</a></li>
+<li class="chapter" data-level="2.18" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-15-rectas-alabeadas-skew-lines"><i class="fa fa-check"></i><b>2.18</b> Ejercicio 15: Rectas alabeadas (skew lines)</a></li>
+<li class="chapter" data-level="2.19" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-16-segmento-de-recta-acotado-en-el-espacio"><i class="fa fa-check"></i><b>2.19</b> Ejercicio 16: Segmento de recta acotado en el espacio</a></li>
+<li class="chapter" data-level="2.20" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-17-ángulo-entre-dos-rectas-concurrentes"><i class="fa fa-check"></i><b>2.20</b> Ejercicio 17: Ángulo entre dos rectas concurrentes</a></li>
+<li class="chapter" data-level="2.21" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-18-rectas-ortogonales-en-el-espacio"><i class="fa fa-check"></i><b>2.21</b> Ejercicio 18: Rectas ortogonales en el espacio</a></li>
+<li class="chapter" data-level="2.22" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#bloque-4-distancia-segmentos-y-planos-relacionados"><i class="fa fa-check"></i><b>2.22</b> Bloque 4: Distancia, Segmentos y Planos Relacionados</a></li>
+<li class="chapter" data-level="2.23" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-19-distancia-mínima-de-un-punto-a-una-recta"><i class="fa fa-check"></i><b>2.23</b> Ejercicio 19: Distancia mínima de un punto a una recta</a></li>
+<li class="chapter" data-level="2.24" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-20-punto-medio-de-un-segmento-de-recta-en-r3"><i class="fa fa-check"></i><b>2.24</b> Ejercicio 20: Punto medio de un segmento de recta en R^3</a></li>
+<li class="chapter" data-level="2.25" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-21-recta-de-intersección-de-dos-planos"><i class="fa fa-check"></i><b>2.25</b> Ejercicio 21: Recta de intersección de dos planos</a></li>
+<li class="chapter" data-level="2.26" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-22-recta-contenida-en-un-plano-horizontal"><i class="fa fa-check"></i><b>2.26</b> Ejercicio 22: Recta contenida en un plano horizontal</a></li>
+<li class="chapter" data-level="2.27" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-23-proyección-de-una-recta-oblicua-sobre-el-plano-xy"><i class="fa fa-check"></i><b>2.27</b> Ejercicio 23: Proyección de una recta oblicua sobre el plano xy</a></li>
+<li class="chapter" data-level="2.28" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-24-distancia-de-separación-constante-entre-dos-rectas-paralelas"><i class="fa fa-check"></i><b>2.28</b> Ejercicio 24: Distancia de separación constante entre dos rectas paralelas</a></li>
+<li class="chapter" data-level="2.29" data-path="parcial-de-rectas-en-3d-interpretación-geométrica.html"><a href="parcial-de-rectas-en-3d-interpretación-geométrica.html#ejercicio-25-mínima-distancia-de-separación-de-dos-rectas-alabeadas"><i class="fa fa-check"></i><b>2.29</b> Ejercicio 25: Mínima distancia de separación de dos rectas alabeadas</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html"><i class="fa fa-check"></i><b>3</b> Parcial de Planos en 3D: Interpretación Geométrica</a>
+<ul>
+<li class="chapter" data-level="3.0.1" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#instrucciones-de-la-evaluación-2"><i class="fa fa-check"></i><b>3.0.1</b> 📝 Instrucciones de la Evaluación</a></li>
+<li class="chapter" data-level="3.1" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#bloque-1-ecuaciones-básicas-y-vectores-normales"><i class="fa fa-check"></i><b>3.1</b> Bloque 1: Ecuaciones Básicas y Vectores Normales</a></li>
+<li class="chapter" data-level="3.2" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-1-plano-horizontal-pasando-por-003"><i class="fa fa-check"></i><b>3.2</b> Ejercicio 1: Plano horizontal pasando por (0,0,3)</a></li>
+<li class="chapter" data-level="3.3" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-2-plano-vertical-paralelo-al-plano-yz"><i class="fa fa-check"></i><b>3.3</b> Ejercicio 2: Plano vertical paralelo al plano yz</a></li>
+<li class="chapter" data-level="3.4" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-3-plano-vertical-paralelo-al-plano-xz"><i class="fa fa-check"></i><b>3.4</b> Ejercicio 3: Plano vertical paralelo al plano xz</a></li>
+<li class="chapter" data-level="3.5" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-4-plano-oblicuo-que-pasa-por-el-origen"><i class="fa fa-check"></i><b>3.5</b> Ejercicio 4: Plano oblicuo que pasa por el origen</a></li>
+<li class="chapter" data-level="3.6" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-5-ecuación-cartesiana-general-del-plano"><i class="fa fa-check"></i><b>3.6</b> Ejercicio 5: Ecuación cartesiana general del plano</a></li>
+<li class="chapter" data-level="3.7" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-6-interceptos-coordenados-de-un-plano-inclinado"><i class="fa fa-check"></i><b>3.7</b> Ejercicio 6: Interceptos coordenados de un plano inclinado</a></li>
+<li class="chapter" data-level="3.8" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#bloque-2-puntos-rectas-e-intersecciones-relacionadas"><i class="fa fa-check"></i><b>3.8</b> Bloque 2: Puntos, Rectas e Intersecciones Relacionadas</a></li>
+<li class="chapter" data-level="3.9" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-7-plano-determinado-por-tres-puntos"><i class="fa fa-check"></i><b>3.9</b> Ejercicio 7: Plano determinado por tres puntos</a></li>
+<li class="chapter" data-level="3.10" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-8-intersección-de-dos-planos-recta-común"><i class="fa fa-check"></i><b>3.10</b> Ejercicio 8: Intersección de dos planos (recta común)</a></li>
+<li class="chapter" data-level="3.11" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-9-punto-único-de-perforación-recta-plano"><i class="fa fa-check"></i><b>3.11</b> Ejercicio 9: Punto único de perforación recta-plano</a></li>
+<li class="chapter" data-level="3.12" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-10-plano-vertical-que-contiene-al-eje-z"><i class="fa fa-check"></i><b>3.12</b> Ejercicio 10: Plano vertical que contiene al eje z</a></li>
+<li class="chapter" data-level="3.13" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-11-plano-normal-a-una-recta-dada"><i class="fa fa-check"></i><b>3.13</b> Ejercicio 11: Plano normal a una recta dada</a></li>
+<li class="chapter" data-level="3.14" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-12-recta-contenida-en-un-plano-oblicuo"><i class="fa fa-check"></i><b>3.14</b> Ejercicio 12: Recta contenida en un plano oblicuo</a></li>
+<li class="chapter" data-level="3.15" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#bloque-3-relaciones-espaciales-entre-planos"><i class="fa fa-check"></i><b>3.15</b> Bloque 3: Relaciones Espaciales entre Planos</a></li>
+<li class="chapter" data-level="3.16" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-13-planos-paralelos-en-el-espacio"><i class="fa fa-check"></i><b>3.16</b> Ejercicio 13: Planos paralelos en el espacio</a></li>
+<li class="chapter" data-level="3.17" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-14-planos-ortogonales-en-el-espacio"><i class="fa fa-check"></i><b>3.17</b> Ejercicio 14: Planos ortogonales en el espacio</a></li>
+<li class="chapter" data-level="3.18" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-15-ángulo-dihedro-entre-dos-planos"><i class="fa fa-check"></i><b>3.18</b> Ejercicio 15: Ángulo dihedro entre dos planos</a></li>
+<li class="chapter" data-level="3.19" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-16-familia-de-planos-paralelos-al-eje-horizontal-x"><i class="fa fa-check"></i><b>3.19</b> Ejercicio 16: Familia de planos paralelos al eje horizontal x</a></li>
+<li class="chapter" data-level="3.20" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-17-familia-de-planos-paralelos-al-eje-horizontal-y"><i class="fa fa-check"></i><b>3.20</b> Ejercicio 17: Familia de planos paralelos al eje horizontal y</a></li>
+<li class="chapter" data-level="3.21" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-18-familia-de-planos-paralelos-al-eje-vertical-z"><i class="fa fa-check"></i><b>3.21</b> Ejercicio 18: Familia de planos paralelos al eje vertical z</a></li>
+<li class="chapter" data-level="3.22" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#bloque-4-distancia-semi-espacios-y-proyecciones"><i class="fa fa-check"></i><b>3.22</b> Bloque 4: Distancia, Semi-espacios y Proyecciones</a></li>
+<li class="chapter" data-level="3.23" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-19-distancia-perpendicular-de-un-punto-a-un-plano"><i class="fa fa-check"></i><b>3.23</b> Ejercicio 19: Distancia perpendicular de un punto a un plano</a></li>
+<li class="chapter" data-level="3.24" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-20-plano-de-simetría-perpendicular-bisector"><i class="fa fa-check"></i><b>3.24</b> Ejercicio 20: Plano de simetría perpendicular (bisector)</a></li>
+<li class="chapter" data-level="3.25" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-21-distancia-entre-dos-planos-paralelos"><i class="fa fa-check"></i><b>3.25</b> Ejercicio 21: Distancia entre dos planos paralelos</a></li>
+<li class="chapter" data-level="3.26" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-22-proyección-ortogonal-de-un-punto-sobre-un-plano-horizontal"><i class="fa fa-check"></i><b>3.26</b> Ejercicio 22: Proyección ortogonal de un punto sobre un plano horizontal</a></li>
+<li class="chapter" data-level="3.27" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-23-semi-espacio-tridimensional-definido-por-una-desigualdad-de-plano"><i class="fa fa-check"></i><b>3.27</b> Ejercicio 23: Semi-espacio tridimensional definido por una desigualdad de plano</a></li>
+<li class="chapter" data-level="3.28" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-24-plano-determinado-por-dos-rectas-paralelas"><i class="fa fa-check"></i><b>3.28</b> Ejercicio 24: Plano determinado por dos rectas paralelas</a></li>
+<li class="chapter" data-level="3.29" data-path="parcial-de-planos-en-3d-interpretación-geométrica.html"><a href="parcial-de-planos-en-3d-interpretación-geométrica.html#ejercicio-25-plano-determinado-por-dos-rectas-secantes-coplanarias"><i class="fa fa-check"></i><b>3.29</b> Ejercicio 25: Plano determinado por dos rectas secantes coplanarias</a></li>
+</ul></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Evaluación Geométrica: Planos en el Espacio Tridimensional</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="header">
+<h1 class="title">Evaluación Geométrica: Planos en el Espacio Tridimensional</h1>
+<p class="author"><em>Evaluación Geométrica Interactiva</em></p>
+<p class="date"><em>2026-06-01</em></p>
+</div>
+<div id="prefacio" class="section level1 unnumbered hasAnchor">
+<h1>Prefacio<a href="index.html#prefacio" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Bienvenido al libro de cuestionarios interactivos de <strong>Cálculo Vectorial</strong>. Este material contiene evaluaciones autocontenidas con interpretaciones de gráficas matemáticas en 2D y 3D.</p>
+<p>Los capítulos incluidos son:</p>
+<ul>
+<li><strong>Capítulo 1:</strong> Vectores en 2D/3D, Rectas y Planos — Evaluación gráfica de operaciones vectoriales.</li>
+<li><strong>Capítulo 2:</strong> Rectas en el Espacio Tridimensional — Interpretación geométrica de trayectorias lineales.</li>
+<li><strong>Capítulo 3:</strong> Planos en el Espacio Tridimensional — Ecuaciones, intersecciones y relaciones espaciales.</li>
+</ul>
+<p>Cada capítulo incluye un panel de control al final para verificar tu progreso, reiniciar el cuestionario o salir. Las respuestas se almacenan localmente en tu navegador mediante <code>localStorage</code>.</p>
+<blockquote>
+<p><strong>Instrucciones:</strong> En cada pregunta de opción múltiple, marca <strong>únicamente</strong> las afirmaciones que sean VERDADERAS. Para que la pregunta se considere correcta, debes seleccionar todas las verdaderas y dejar vacías todas las falsas.</p>
+</blockquote>
+
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+<a href="parcial-de-vectores-interpretación-gráfica.html" class="navigation navigation-next navigation-unique" aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": false
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": null,
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["Cuestionarios_Calculo_Vectorial.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section",
+    "scroll_highlight": true
+  },
+  "info": true
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
